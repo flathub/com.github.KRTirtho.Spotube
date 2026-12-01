@@ -110,8 +110,8 @@ modules:
         path: com.github.KRTirtho.Spotube.metainfo.xml
       - type: archive
         only-arches: [x86_64]
-        url: https://github.com/team-spotube/spotube/releases/download/v6.0.0/spotube-linux-6.0.0-x86_64.tar.xz
-        sha256: 460ef44cf50de638e8ecdaf5a7fad1bc7f81cf2dd276d8794eea341726595e7d
+        url: https://github.com/team-spotube/spotube/releases/download/v6.1.0/spotube-linux-6.1.0-x86_64.tar.xz
+        sha256: 29441ff459b3e7260a26ea2f8a725aa92f4a9c5ddd2f4d4207c65a988cde795f
         x-checker-data:
           type: json
           url: https://api.github.com/repos/team-spotube/spotube/releases/latest
@@ -120,8 +120,8 @@ modules:
           is-main-source: true
       - type: archive
         only-arches: [aarch64]
-        url: https://github.com/team-spotube/spotube/releases/download/v6.0.0/spotube-linux-6.0.0-aarch64.tar.xz
-        sha256: 7525d019e67fce222ae2bb3aec34c8764dcd7569e6df0740e15dc6b9641ced77
+        url: https://github.com/team-spotube/spotube/releases/download/v6.1.0/spotube-linux-6.1.0-aarch64.tar.xz
+        sha256: f59e233ee915e985c8788a48532f9a731f3d3c18bbe5067a4f3fbfc4b41afe48
         x-checker-data:
           type: json
           url: https://api.github.com/repos/team-spotube/spotube/releases/latest

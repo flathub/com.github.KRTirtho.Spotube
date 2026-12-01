@@ -78,7 +78,7 @@
     <color type="primary" scheme_preference="dark">#01185c</color>
   </branding>
 
-  <content_rating type="oars-1.1" />
+  <content_rating type="oars-1.1"/>
 
   <requires>
     <display_length compare="ge">360</display_length>
@@ -90,6 +90,10 @@
   </supports>
 
   <releases>
+    <release version="6.1.0" date="2026-12-01">
+      <url type="details">https://github.com/team-spotube/spotube/releases/tag/v6.1.0</url>
+      <description></description>
+    </release>
     <release version="6.0.0" date="2026-11-09">
       <url type="details">https://github.com/team-spotube/spotube/releases/tag/v6.0.0</url>
       <description>
@@ -109,8 +113,8 @@
         <p>Bug Fixes</p>
         <ul>
           <li>android: Use desugar_jdk_libs_nio so URLEncoder.encode(String, Charset) is backported on API &lt; 33</li>
-          <li>flatpak: Grant the Wayland socket so the webview doesn&#39;t render black</li>
-          <li>jam: Keep guests on the host&#39;s recording across song changes</li>
+          <li>flatpak: Grant the Wayland socket so the webview doesn't render black</li>
+          <li>jam: Keep guests on the host's recording across song changes</li>
           <li>desktop: Stop non-composable string lookups from querying the system theme</li>
           <li>Stop memory blow-ups and crashes with large lists and local media</li>
           <li>ios: Use MobileVLCKit from CocoaPods instead of a git Swift package</li>
@@ -222,7 +226,7 @@
           <li>Yt-dlp playback not working and add partial support for HLS streaming</li>
           <li>Windows webview2 environment permission issue</li>
           <li>playback: Play not fetching full playlist if playlist is too long</li>
-          <li>track_options: Tapping on option doesn&#39;t close the menu</li>
+          <li>track_options: Tapping on option doesn't close the menu</li>
           <li>playback: Alternative track sources switch not working</li>
           <li>ui: Lyrics white text in white background and small player buttons</li>
         </ul>
