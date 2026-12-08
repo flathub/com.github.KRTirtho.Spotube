@@ -90,9 +90,13 @@
   </supports>
 
   <releases>
+    <release version="6.2.0" date="2026-12-07">
+      <url type="details">https://github.com/team-spotube/spotube/releases/tag/v6.2.0</url>
+      <description></description>
+    </release>
     <release version="6.1.0" date="2026-12-01">
       <url type="details">https://github.com/team-spotube/spotube/releases/tag/v6.1.0</url>
-      <description></description>
+      <description/>
     </release>
     <release version="6.0.0" date="2026-11-09">
       <url type="details">https://github.com/team-spotube/spotube/releases/tag/v6.0.0</url>
