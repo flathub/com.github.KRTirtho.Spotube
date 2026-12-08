@@ -4,8 +4,10 @@
 
   <name>Spotube</name>
   <summary>Plugin powered, open source music streaming client</summary>
+  <summary xml:lang="pl">Klient muzyczny oparty na wtyczkach</summary>
   <developer id="org.spotube">
     <name>Team Spotube</name>
+  <name xml:lang="pl">Zespół Spotube</name>
   </developer>
 
   <metadata_license>CC0-1.0</metadata_license>
@@ -16,13 +18,20 @@
       A cross-platform, extensible, open source music streaming platform. Bring your own music
       metadata, playlists and audio sources with plugins made by the community or by yourself.
     </p>
+    <p xml:lang="pl">Wieloplatformowa, rozszerzalna platforma do strumieniowania muzyki o otwartym kodzie źródłowym. Korzystaj z własnych metadanych muzycznych, playlist i źródełd źwięku dzięki wtyczkom tworzonym przez społeczność lub przez Ciebie.</p>
     <ul>
       <li>Plugin powered: supports any platform or custom music service through plugins</li>
+      <li xml:lang="pl">Oparty na wtyczkach: obsługuje dowolną platformę lub własną usługę muzyczną za pomocą wtyczek</li>
       <li>Community driven plugins for popular platforms, or create your own</li>
+      <li xml:lang="pl">Wtyczki do popularnych platform tworzone przez społeczność – możesz też napisać własną</li>
       <li>Freely downloadable tracks with tagged metadata</li>
+      <li xml:lang="pl">Swobodne pobieranie utworów wraz z metadanymi zapisanymi w tagach</li>
       <li>Time synced lyrics regardless of plugin support</li>
+      <li xml:lang="pl">Teksty piosenek zsynchronizowane z muzyką, niezależnie od obsługi przez wtyczkę</li>
       <li>No telemetry, diagnostics or user data collection</li>
+      <li xml:lang="pl">Brak telemetrii, diagnostyki i zbierania danych użytkownika</li>
       <li>Small size, low data usage and native performance</li>
+    <li xml:lang="pl">Niewielki rozmiar, niskie zużycie danych i natywna wydajność</li>
     </ul>
   </description>
 
@@ -38,7 +47,7 @@
     <keyword>streaming</keyword>
     <keyword>player</keyword>
     <keyword>lyrics</keyword>
-  </keywords>
+  <keyword xml:lang="pl">muzyka</keyword><keyword xml:lang="pl">streaming</keyword><keyword xml:lang="pl">teksty piosenek</keyword></keywords>
 
   <url type="homepage">https://spotube.cc</url>
   <url type="bugtracker">https://github.com/team-spotube/spotube/issues</url>
@@ -49,26 +58,32 @@
   <screenshots>
     <screenshot type="default">
       <caption>Browse music from the service your plugin connects to</caption>
+      <caption xml:lang="pl">Przeglądaj muzykę z serwisów podłączonych przez wtyczki</caption>
       <image>https://raw.githubusercontent.com/team-spotube/spotube/master/assets/screenshots/home-desktop-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>Synced lyrics</caption>
+      <caption xml:lang="pl">Zsynchronizowane teksty piosenek</caption>
       <image>https://raw.githubusercontent.com/team-spotube/spotube/master/assets/screenshots/lyrics-desktop-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>Your playlists</caption>
+      <caption xml:lang="pl">Twoje playlisty</caption>
       <image>https://raw.githubusercontent.com/team-spotube/spotube/master/assets/screenshots/playlists-desktop-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>Search tracks, albums, artists, playlists and users</caption>
+      <caption xml:lang="pl">Szukaj utworów, albumów, artystów, playlist i użytkowników</caption>
       <image>https://raw.githubusercontent.com/team-spotube/spotube/master/assets/screenshots/search-desktop-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>Local folders and downloads</caption>
+      <caption xml:lang="pl">Lokalne foldery i pobrane pliki</caption>
       <image>https://raw.githubusercontent.com/team-spotube/spotube/master/assets/screenshots/local-tracks-desktop-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>Group Jam rooms</caption>
+      <caption xml:lang="pl">Pokoje Group Jam</caption>
       <image>https://raw.githubusercontent.com/team-spotube/spotube/master/assets/screenshots/group-jam-desktop-dark.png</image>
     </screenshot>
   </screenshots>
@@ -92,7 +107,7 @@
   <releases>
     <release version="6.2.0" date="2026-12-07">
       <url type="details">https://github.com/team-spotube/spotube/releases/tag/v6.2.0</url>
-      <description></description>
+      <description/>
     </release>
     <release version="6.1.0" date="2026-12-01">
       <url type="details">https://github.com/team-spotube/spotube/releases/tag/v6.1.0</url>
