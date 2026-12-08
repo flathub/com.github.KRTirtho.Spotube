@@ -1,31 +1,23 @@
 id: com.github.KRTirtho.Spotube
-# GTK 3 and WebKitGTK 4.1 (the webview) come from the GNOME runtime
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
 command: spotube
-# Flathub keeps the original app ID; the release tarball ships everything as org.spotube.spotube
 rename-desktop-file: org.spotube.spotube.desktop
 rename-icon: org.spotube.spotube
 
 finish-args:
   - --share=ipc
   - --share=network
-  # The window is a Tao (Wayland/X11) one, so Wayland is used natively and X11 only as a fallback
   - --socket=wayland
   - --socket=fallback-x11
   - --socket=pulseaudio
   - --device=dri
-  # Downloaded tracks go to ~/Downloads/Spotube; local tracks are scanned from ~/Music and ~/Downloads
   - --filesystem=xdg-download
   - --filesystem=xdg-music:ro
-  # Tray icon (StatusNotifierItem). The tray library registers as org.kde.StatusNotifierItem-<pid>-1,
-  # and the app is always PID 2 in the sandbox; without owning that name the icon dies on first click.
   - --talk-name=org.kde.StatusNotifierWatcher
   - --own-name=org.kde.StatusNotifierItem-2-1
-  # Media keys and the desktop's now-playing controls (MPRIS; the name comes from the app's own ID)
   - --own-name=org.mpris.MediaPlayer2.org.spotube.spotube
-  # Discord Rich Presence: the IPC socket of native Discord, Flatpak Discord and Flatpak Vesktop
   - --filesystem=xdg-run/discord-ipc-0
   - --filesystem=xdg-run/app/com.discordapp.Discord:create
   - --filesystem=xdg-run/app/dev.vencord.Vesktop:create
@@ -39,12 +31,9 @@ cleanup:
   - '*.a'
 
 modules:
-  # libvlc for vlcj (the audio player). Audio only: no video outputs, UI or Lua; decoding and demuxing
-  # go through the runtime's FFmpeg (proprietary codecs come from the auto-installed codecs-extra extension).
   - name: vlc
     build-options:
       env:
-        # configure looks for a c99/c11 wrapper for its build-time tools
         BUILDCC: gcc -std=gnu11
     config-opts:
       - --disable-vlc
@@ -94,7 +83,6 @@ modules:
           versions: {<: '4.0'}
           url-template: https://download.videolan.org/pub/videolan/vlc/$version/vlc-$version.tar.xz
 
-  # The GraalVM native image, repackaged from the release tarball (packaging/package-linux-tarball.sh)
   - name: spotube
     buildsystem: simple
     build-commands:
@@ -102,16 +90,13 @@ modules:
       - install -d ${FLATPAK_DEST}/bin
       - ln -s ../lib/spotube/spotube ${FLATPAK_DEST}/bin/spotube
       - cp -a share/. ${FLATPAK_DEST}/share/
-      # Swap upstream's metainfo for the one in this repo (same content, Flathub's app ID)
-      - rm ${FLATPAK_DEST}/share/metainfo/org.spotube.spotube.metainfo.xml
-      - install -Dm644 ${FLATPAK_ID}.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - mv ${FLATPAK_DEST}/share/metainfo/org.spotube.spotube.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - sed -i -e '/<provides>/,/<\/provides>/d' -e '/<replaces>/,/<\/replaces>/d' -e "s/org\.spotube\.spotube/${FLATPAK_ID}/g" ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
     sources:
-      - type: file
-        path: com.github.KRTirtho.Spotube.metainfo.xml
       - type: archive
         only-arches: [x86_64]
-        url: https://github.com/team-spotube/spotube/releases/download/v6.1.0/spotube-linux-6.1.0-x86_64.tar.xz
-        sha256: 29441ff459b3e7260a26ea2f8a725aa92f4a9c5ddd2f4d4207c65a988cde795f
+        url: https://github.com/team-spotube/spotube/releases/download/v6.2.0/spotube-linux-6.2.0-x86_64.tar.xz
+        sha256: 14de5a811391370278c4598a095fef094cb54bed28b1e34a25fc83d1c81b799a
         x-checker-data:
           type: json
           url: https://api.github.com/repos/team-spotube/spotube/releases/latest
@@ -120,8 +105,8 @@ modules:
           is-main-source: true
       - type: archive
         only-arches: [aarch64]
-        url: https://github.com/team-spotube/spotube/releases/download/v6.1.0/spotube-linux-6.1.0-aarch64.tar.xz
-        sha256: f59e233ee915e985c8788a48532f9a731f3d3c18bbe5067a4f3fbfc4b41afe48
+        url: https://github.com/team-spotube/spotube/releases/download/v6.2.0/spotube-linux-6.2.0-aarch64.tar.xz
+        sha256: 1a5763a52ca0ed9d843a2941cca7fe34dcc12f131692771a00b7fd5597fdc26d
         x-checker-data:
           type: json
           url: https://api.github.com/repos/team-spotube/spotube/releases/latest
